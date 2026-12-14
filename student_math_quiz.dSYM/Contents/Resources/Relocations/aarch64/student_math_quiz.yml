@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/israabualbasher/MyPortfolioProjects/student-math-quiz/student_math_quiz'
+relocations:     []
+...
