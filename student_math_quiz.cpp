@@ -4,7 +4,7 @@
 using namespace std;
 
 // Header
-void GameHeader(string Message)
+void Header(string Message)
 {
     cout << "\n-------------------------------\n";
     cout << Message << "\n";
@@ -12,7 +12,7 @@ void GameHeader(string Message)
 }
 
 // Footer
-void GameFooter()
+void Footer()
 {
     cout << "\n-------------------------------\n";
 }
@@ -302,7 +302,7 @@ string PrintFinalResultsText(bool Pass)
 // Print Quizz Results
 void PrintQuizzResults(stQuizz Quizz)
 {
-    GameHeader(" Final Result is " + PrintFinalResultsText(Quizz.isPass));
+    Header(" Final Result is " + PrintFinalResultsText(Quizz.isPass));
 
     cout << " Number of Questions: " << Quizz.NumberOfQuestions << "\n";
     cout << " Questions Level    : " << ReadQuestionsLevelName(Quizz.QuestionsLevel) << "\n";
@@ -312,7 +312,7 @@ void PrintQuizzResults(stQuizz Quizz)
 
     SetScreenColor(Quizz.isPass);
 
-    GameFooter();
+    Footer();
 }
 
 // Play Game
