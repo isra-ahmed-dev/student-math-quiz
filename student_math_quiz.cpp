@@ -3,7 +3,6 @@
 
 using namespace std;
 
-// Header
 void Header(string Message)
 {
     cout << "\n-------------------------------\n";
