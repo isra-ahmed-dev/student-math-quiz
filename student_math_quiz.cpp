@@ -3,7 +3,6 @@
 
 using namespace std;
 
-// Header
 void Header(string Message)
 {
     cout << "\n-------------------------------\n";
@@ -11,19 +10,16 @@ void Header(string Message)
     cout << "-------------------------------\n";
 }
 
-// Footer
 void Footer()
 {
     cout << "\n-------------------------------\n";
 }
 
-// Reset Screen
 void RestScreen()
 {
     printf("\033]111\007");
 }
 
-// is Pass
 void SetScreenColor(bool Pass)
 {
     if (Pass)
@@ -32,7 +28,6 @@ void SetScreenColor(bool Pass)
         printf("\033]11;#CD0C23\007"); // #CD0C23
 }
 
-// Read Number In Range
 short ReadNumberInRange(short From, short To, string Message)
 {
     short Number = 0;
@@ -56,7 +51,6 @@ short ReadNumberInRange(short From, short To, string Message)
     return Number;
 }
 
-// Random Number
 int RandomNumber(int From, int To)
 {
     int RandomNumber = 0;
@@ -65,14 +59,12 @@ int RandomNumber(int From, int To)
     return RandomNumber;
 }
 
-// Read Number of Questions
 short ReadHowManyQuestions()
 {
     short NumberOfQuestions = ReadNumberInRange(1, 10, "\nHow Many Questions do you want to answer 1 to 10 ? ");
     return NumberOfQuestions;
 }
 
-// Operation Type
 enum enOperationType
 {
     Add = 1,
@@ -82,14 +74,12 @@ enum enOperationType
     MixOp = 5,
 };
 
-// Read Operation Type
 enOperationType ReadOpType()
 {
     return (enOperationType)ReadNumberInRange(1, 5,
         "\nEnter Operation Type [1] Add, [2] Sub, [3] Mul, [4] Div, [5] Mix ? ");
 }
 
-// Question Level
 enum enQuestionsLevel
 {
     EasyLevel = 1,
@@ -98,14 +88,12 @@ enum enQuestionsLevel
     Mix = 4
 };
 
-// Read Questions Level
 enQuestionsLevel ReadQuestionsLevel()
 {
     return (enQuestionsLevel)ReadNumberInRange(1, 4,
         "\nEnter Questions Level [1] Easy, [2] Med, [3] Hard, [4] Mix ? ");
 }
 
-// Question 
 struct stQuestion
 {
     short QuestionNumber = 0;
@@ -118,7 +106,6 @@ struct stQuestion
     bool AnswerResult = false;
 };
 
-// Quizz 
 struct stQuizz
 {
     stQuestion QuestionList[100];
@@ -130,21 +117,18 @@ struct stQuizz
     bool isPass = false;
 };
 
-// Operation Name
 string ReadOpTypeName(enOperationType OperationType)
 {
     string OperationNames[5] = {"Add", "Sub", "Mul", "Div", "Mix"};
     return OperationNames[OperationType - 1];
 }
 
-// Question Level Name
 string ReadQuestionsLevelName(enQuestionsLevel QuestionsLevel)
 {
     string QuestionsLevelNames[4] = {"Easy", "Medium", "Hard", "Mixed"};
     return QuestionsLevelNames[QuestionsLevel - 1];
 }
 
-// Operation ID
 short OpTypeID(enOperationType OperationType)
 {
     char OperationTypes[4] = {1, 2, 3, 4};
@@ -154,7 +138,6 @@ short OpTypeID(enOperationType OperationType)
         return OperationTypes[OperationType - 1];
 }
 
-// Question Level ID
 short QuestionsLevelID(enQuestionsLevel QuestionsLevel)
 {
     char QuestionsLevels[3] = {1, 2, 3};
@@ -164,14 +147,12 @@ short QuestionsLevelID(enQuestionsLevel QuestionsLevel)
         return QuestionsLevels[QuestionsLevel - 1];
 }
 
-// Operation Symbol
 char GetOperationSymbol(short OpTypeID)
 {
     char OperationSymbols[4] = {'+', '-', '*', '/'};
     return OperationSymbols[OpTypeID - 1];
 }
 
-// Read Random Number
 int ReadRandomNumber(short QuestionLevelID)
 {
     int Number = 0;
@@ -190,7 +171,6 @@ int ReadRandomNumber(short QuestionLevelID)
     return Number;
 }
 
-// Right Answer
 int SimpleCalculator(int Number1, int Number2, short OperationTypeID)
 {
     short Answer = 0;
@@ -212,7 +192,6 @@ int SimpleCalculator(int Number1, int Number2, short OperationTypeID)
     return Answer;
 }
 
-// Player's Answer
 int ReadQuestionAnswer()
 {
     short Answer;
@@ -220,7 +199,6 @@ int ReadQuestionAnswer()
     return Answer;
 }
 
-// Generate Question
 stQuestion GenerateQuestion(enQuestionsLevel QuestionsLevel, enOperationType OpType)
 {
     stQuestion Question;
@@ -236,7 +214,6 @@ stQuestion GenerateQuestion(enQuestionsLevel QuestionsLevel, enOperationType OpT
     return Question; 
 }
 
-// Generate Quizz Questions
 void GenerateQuizzQuestions(stQuizz& Quizz)
 {
     for (short Question = 0; Question < Quizz.NumberOfQuestions; Question++)
@@ -245,7 +222,6 @@ void GenerateQuizzQuestions(stQuizz& Quizz)
     }
 }
 
-// Print The Question
 void PrintTheQuestion(stQuizz& Quizz, short QuestionNumber)
 {
     cout << "\n";
@@ -257,7 +233,6 @@ void PrintTheQuestion(stQuizz& Quizz, short QuestionNumber)
 
 }
 
-// Correct The Question Answer
 void CorrectTheQuestionAnswer(stQuizz& Quizz, short QuestionNumber)
 {
     if (Quizz.QuestionList[QuestionNumber].PlayersAnswer == Quizz.QuestionList[QuestionNumber].CorrectAnswer)
@@ -283,7 +258,6 @@ void CorrectTheQuestionAnswer(stQuizz& Quizz, short QuestionNumber)
 
 }
 
-// Ask and Correct Question List Answers
 void AskAndCorrectQuestionListAnswers(stQuizz& Quizz)
 {
     for (short QuestionNumber = 0; QuestionNumber < Quizz.NumberOfQuestions; QuestionNumber++)
@@ -300,7 +274,6 @@ void AskAndCorrectQuestionListAnswers(stQuizz& Quizz)
 
 }
 
-// Final Results Text
 string PrintFinalResultsText(bool Pass)
 {
     if (Pass)
@@ -309,7 +282,6 @@ string PrintFinalResultsText(bool Pass)
         return "Fail :-(";
 }
 
-// Print Quizz Results
 void PrintQuizzResults(stQuizz Quizz)
 {
     Header(" Final Result is " + PrintFinalResultsText(Quizz.isPass));
@@ -325,7 +297,6 @@ void PrintQuizzResults(stQuizz Quizz)
     Footer();
 }
 
-// Play Game
 void PlayMathGame()
 {
     stQuizz Quizz;
@@ -341,7 +312,6 @@ void PlayMathGame()
 
 }
 
-// Start Game
 void StartGame()
 {
     char PlayAgain = 'Y';
